@@ -1,0 +1,82 @@
+07 - DHCP AND APIPA : COMPLETE CONFIGURATION AND VERIFICATION
+==============================================================
+
+1. ADDRESSING PLAN
+Network          : 192.168.10.0 255.255.255.0
+Default gateway  : 192.168.10.100 (Router0 Fa0/0)
+DNS server       : 192.168.10.11 (Server0)
+Excluded range   : 192.168.10.10 - 192.168.10.20
+Clients          : 5 PCs and 3 laptops (DHCP)
+
+2. ROUTER0 CONFIGURATION (key lines)
+Source: supplied "show running-config" plus the later DNS change.
+This is not a fresh export of the final running-config.
+--------------------------------------------------------------
+hostname Router
+!
+ip dhcp excluded-address 192.168.10.10 192.168.10.20
+!
+ip dhcp pool 192-net
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.100
+ dns-server 192.168.10.11
+!
+interface FastEthernet0/0
+ ip address 192.168.10.100 255.255.255.0
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface FastEthernet0/1
+ no ip address
+ shutdown
+
+3. CONFIGURATION ORDER (to rebuild the lab)
+enable
+configure terminal
+interface fastEthernet0/0
+ ip address 192.168.10.100 255.255.255.0
+ no shutdown
+ exit
+ip dhcp excluded-address 192.168.10.10 192.168.10.20
+ip dhcp pool 192-net
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.100
+ dns-server 192.168.10.11
+end
+
+4. END DEVICES
+Server0 : static 192.168.10.11 (set mask 255.255.255.0, gateway 192.168.10.100)
+PCs and laptops : IP Configuration = DHCP
+
+5. SAVE
+copy running-config startup-config
+(Press Enter at the filename prompt and look for [OK].)
+
+6. APIPA TEST
+Router0:
+ configure terminal
+ interface fastEthernet0/0
+  shutdown
+ end
+PC1:
+ ipconfig /release
+ ipconfig /renew
+ ipconfig /all
+Expected: 169.254.x.x, mask 255.255.0.0
+Restore on Router0:
+ configure terminal
+ interface fastEthernet0/0
+  no shutdown
+ end
+Then on PC1: ipconfig /renew  (expected: 192.168.10.x)
+
+7. TROUBLESHOOTING NOTES
+- Saving failed with "%Error copying nvram:y" because "y" was typed
+  as the filename. Press Enter instead.
+- "terminal length 0" and "show ip dhcp server statistics" were not
+  accepted by this Packet Tracer router.
+- Server address .50 was not excluded from DHCP. Fixed by using .11.
+
+8. OPTIONAL IMPROVEMENT (recommended, NOT applied)
+ip dhcp excluded-address 192.168.10.100

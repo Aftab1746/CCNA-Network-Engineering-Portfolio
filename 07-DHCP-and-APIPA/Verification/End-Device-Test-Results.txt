@@ -1,0 +1,29 @@
+END-DEVICE TEST RESULTS (lab date: 10 December 2026)
+
+A. PC1 - ipconfig /renew                                  PASS
+   IP Address      : 192.168.10.1
+   Subnet Mask     : 255.255.255.0
+   Default Gateway : 192.168.10.100
+   DNS Server      : 192.168.10.11
+   DHCP Server     : 192.168.10.100
+   MAC             : 0040.0B56.5D3C (matches router binding for .1)
+
+B. Ping from PC1
+   192.168.10.100 (router)  Sent 4, Received 4, 0% loss   PASS
+   192.168.10.11  (server)  Sent 4, Received 4, 0% loss   PASS
+   192.168.10.4   (Laptop0) Sent 4, Received 4, 0% loss   PASS
+
+C. Router - show ip dhcp binding (before server change)   PASS
+   192.168.10.1  0040.0B56.5D3C
+   192.168.10.2  0001.C764.329B
+   192.168.10.3  0001.96AC.1027
+   192.168.10.4  00D0.5853.7C37
+   192.168.10.5  000A.F3D6.DC13
+   192.168.10.6  00D0.BA80.23B3
+   192.168.10.7  0060.5C83.ED44
+   192.168.10.8  0060.704A.1C7E
+
+D. APIPA test                  PENDING (reported working, no output captured)
+E. DHCP recovery               PENDING (reported working, no output captured)
+F. DNS name resolution         PENDING (not tested)
+G. Startup-config save [OK]    PENDING (no output captured)
