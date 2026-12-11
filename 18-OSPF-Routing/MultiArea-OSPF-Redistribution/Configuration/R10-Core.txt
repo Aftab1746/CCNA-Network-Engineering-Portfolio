@@ -1,0 +1,29 @@
+! R10-Core - Area 0 backbone router
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+enable
+configure terminal
+hostname R10
+!
+interface Loopback1
+ ip address 1.1.1.1 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 10.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 11.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 70.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.0.0 0.255.255.255 area 0
+ network 11.0.0.0 0.255.255.255 area 0
+ network 70.0.0.0 0.255.255.255 area 0
+!
+end

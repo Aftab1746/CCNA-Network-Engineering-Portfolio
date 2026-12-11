@@ -1,0 +1,29 @@
+! ABR-Area30-R40 - ABR between Area 0 and Area 30
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+enable
+configure terminal
+hostname R40
+!
+interface Loopback5
+ ip address 5.5.5.5 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 70.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 50.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 60.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 4
+ log-adjacency-changes
+ network 50.0.0.0 0.255.255.255 area 30
+ network 60.0.0.0 0.255.255.255 area 30
+ network 70.0.0.0 0.255.255.255 area 0
+!
+end

@@ -1,0 +1,27 @@
+! RIP-Router - RIPv2 router
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+enable
+configure terminal
+hostname RIP_Router
+!
+interface FastEthernet0/0
+ ip address 192.168.70.100 255.255.255.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 110.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 90.1.1.1 255.0.0.0
+ no shutdown
+!
+router rip
+ version 2
+ network 90.0.0.0
+ network 110.0.0.0
+ network 192.168.70.0
+ no auto-summary
+!
+end

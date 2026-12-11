@@ -1,0 +1,40 @@
+! A20-R22 - Area 20 internal router with extended ACL
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+enable
+configure terminal
+hostname Corelinks
+enable password <REMOVED>
+!
+username cisco password 0 <REMOVED>
+!
+ip domain-name cisco
+!
+interface Loopback3
+ ip address 3.3.3.3 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 20.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.40.100 255.255.255.0
+ ip access-group 111 in
+ no shutdown
+!
+router ospf 2
+ log-adjacency-changes
+ network 20.0.0.0 0.255.255.255 area 20
+ network 192.168.40.0 0.0.0.255 area 20
+!
+access-list 111 deny tcp host 192.168.40.1 host 192.168.40.100 eq 22
+access-list 111 deny tcp host 192.168.40.2 host 192.168.40.100 eq telnet
+access-list 111 permit ip any any
+line vty 0 4
+ password <REMOVED>
+ login
+ transport input telnet
+line vty 5 15
+ login local
+ transport input ssh
+end

@@ -1,0 +1,421 @@
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+! Passwords replaced with <REMOVED>: set your own before use.
+! Save each router with: copy running-config startup-config
+
+==================================================
+R10-Core - Area 0 backbone router
+==================================================
+enable
+configure terminal
+hostname R10
+!
+interface Loopback1
+ ip address 1.1.1.1 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 10.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 11.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 70.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.0.0 0.255.255.255 area 0
+ network 11.0.0.0 0.255.255.255 area 0
+ network 70.0.0.0 0.255.255.255 area 0
+!
+end
+
+==================================================
+ABR-Area10 - ABR between Area 0 and Area 10
+==================================================
+enable
+configure terminal
+hostname Router
+!
+interface Loopback8
+ ip address 8.8.8.8 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 11.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 30.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 40.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 30
+ log-adjacency-changes
+ network 30.0.0.0 0.255.255.255 area 10
+ network 40.0.0.0 0.255.255.255 area 10
+ network 11.0.0.0 0.255.255.255 area 0
+!
+end
+
+==================================================
+ABR-Area20-R20 - ABR between Area 0 and Area 20
+==================================================
+enable
+configure terminal
+hostname R20
+!
+interface Loopback2
+ ip address 2.2.2.2 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 10.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 20.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 21.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 2
+ router-id 2.2.2.2
+ log-adjacency-changes
+ network 10.0.0.0 0.255.255.255 area 0
+ network 20.0.0.0 0.255.255.255 area 20
+ network 21.0.0.0 0.255.255.255 area 20
+!
+end
+
+==================================================
+ABR-Area30-R40 - ABR between Area 0 and Area 30
+==================================================
+enable
+configure terminal
+hostname R40
+!
+interface Loopback5
+ ip address 5.5.5.5 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 70.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 50.1.1.1 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 60.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 4
+ log-adjacency-changes
+ network 50.0.0.0 0.255.255.255 area 30
+ network 60.0.0.0 0.255.255.255 area 30
+ network 70.0.0.0 0.255.255.255 area 0
+!
+end
+
+==================================================
+A10-R31 - Area 10 internal router
+==================================================
+enable
+configure terminal
+hostname R31
+!
+interface Loopback9
+ ip address 9.9.9.9 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 30.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.10.100 255.255.255.0
+ no shutdown
+!
+router ospf 3
+ log-adjacency-changes
+ network 30.0.0.0 0.255.255.255 area 10
+ network 192.168.10.0 0.0.0.255 area 10
+!
+end
+
+==================================================
+ASBR-RIP-R32 - ASBR: OSPF and RIPv2 redistribution
+==================================================
+enable
+configure terminal
+hostname R32
+!
+interface Loopback10
+ ip address 10.10.10.10 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 40.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.20.100 255.255.255.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 110.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 3
+ log-adjacency-changes
+ redistribute rip subnets
+ network 40.0.0.0 0.255.255.255 area 10
+ network 192.168.20.0 0.0.0.255 area 10
+!
+router rip
+ version 2
+ redistribute ospf 3 metric 1
+ network 110.0.0.0
+ no auto-summary
+!
+end
+
+==================================================
+A20-R22 - Area 20 internal router with extended ACL
+==================================================
+enable
+configure terminal
+hostname Corelinks
+enable password <REMOVED>
+!
+username cisco password 0 <REMOVED>
+!
+ip domain-name cisco
+!
+interface Loopback3
+ ip address 3.3.3.3 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 20.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.40.100 255.255.255.0
+ ip access-group 111 in
+ no shutdown
+!
+router ospf 2
+ log-adjacency-changes
+ network 20.0.0.0 0.255.255.255 area 20
+ network 192.168.40.0 0.0.0.255 area 20
+!
+access-list 111 deny tcp host 192.168.40.1 host 192.168.40.100 eq 22
+access-list 111 deny tcp host 192.168.40.2 host 192.168.40.100 eq telnet
+access-list 111 permit ip any any
+line vty 0 4
+ password <REMOVED>
+ login
+ transport input telnet
+line vty 5 15
+ login local
+ transport input ssh
+end
+
+==================================================
+ASBR-EIGRP-R21 - ASBR: OSPF and EIGRP redistribution
+==================================================
+enable
+configure terminal
+hostname R21
+!
+interface Loopback4
+ ip address 4.4.4.4 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 21.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.30.100 255.255.255.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 120.1.1.1 255.0.0.0
+ no shutdown
+!
+router eigrp 1
+ redistribute ospf 2 metric 1 1 1 1 1
+ network 120.0.0.0
+ no auto-summary
+!
+router ospf 2
+ log-adjacency-changes
+ redistribute eigrp 1 subnets
+ network 21.0.0.0 0.255.255.255 area 20
+ network 192.168.30.0 0.0.0.255 area 20
+!
+end
+
+==================================================
+A30-R50 - Area 30 internal router
+==================================================
+enable
+configure terminal
+hostname R50
+!
+interface Loopback6
+ ip address 6.6.6.6 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 50.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.50.100 255.255.255.0
+ no shutdown
+!
+router ospf 4
+ log-adjacency-changes
+ network 192.168.50.0 0.0.0.255 area 30
+ network 50.0.0.0 0.255.255.255 area 30
+!
+end
+
+==================================================
+A30-R60 - Area 30 internal router
+==================================================
+enable
+configure terminal
+hostname R60
+!
+interface Loopback7
+ ip address 7.7.7.7 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 60.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.60.100 255.255.255.0
+ no shutdown
+!
+router ospf 4
+ log-adjacency-changes
+ network 192.168.60.0 0.0.0.255 area 30
+ network 60.0.0.0 0.255.255.255 area 30
+!
+end
+
+==================================================
+RIP-Router - RIPv2 router
+==================================================
+enable
+configure terminal
+hostname RIP_Router
+!
+interface FastEthernet0/0
+ ip address 192.168.70.100 255.255.255.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 110.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 90.1.1.1 255.0.0.0
+ no shutdown
+!
+router rip
+ version 2
+ network 90.0.0.0
+ network 110.0.0.0
+ network 192.168.70.0
+ no auto-summary
+!
+end
+
+==================================================
+RIP-Router2 - RIPv2 router
+==================================================
+enable
+configure terminal
+hostname Router
+!
+interface FastEthernet0/0
+ ip address 90.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.15.100 255.255.255.0
+ no shutdown
+!
+router rip
+ version 2
+ network 90.0.0.0
+ network 192.168.15.0
+ no auto-summary
+!
+end
+
+==================================================
+EIGRP-Router - EIGRP router
+==================================================
+enable
+configure terminal
+hostname EIGRP_Router
+!
+interface FastEthernet0/0
+ ip address 192.168.80.100 255.255.255.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 120.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 91.1.1.1 255.0.0.0
+ no shutdown
+!
+router eigrp 1
+ network 91.0.0.0
+ network 192.168.80.0
+ network 120.0.0.0
+ no auto-summary
+!
+end
+
+==================================================
+EIGRP-Router3 - EIGRP router
+==================================================
+enable
+configure terminal
+hostname Router
+!
+interface FastEthernet0/0
+ ip address 91.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.25.100 255.255.255.0
+ no shutdown
+!
+router eigrp 1
+ network 91.0.0.0
+ network 192.168.25.0
+ no auto-summary
+!
+end
+
+==================================================
+VERIFICATION COMMANDS (privileged EXEC mode)
+==================================================
+All routers : show ip interface brief | show ip route | show ip protocols
+OSPF routers: show ip ospf neighbor | show ip ospf database
+RIP routers : show ip rip database
+EIGRP       : show ip eigrp neighbors
+A20-R22     : show access-lists

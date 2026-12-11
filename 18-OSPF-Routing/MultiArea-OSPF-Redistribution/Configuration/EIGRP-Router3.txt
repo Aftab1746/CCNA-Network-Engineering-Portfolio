@@ -1,0 +1,21 @@
+! EIGRP-Router3 - EIGRP router
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+enable
+configure terminal
+hostname Router
+!
+interface FastEthernet0/0
+ ip address 91.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.25.100 255.255.255.0
+ no shutdown
+!
+router eigrp 1
+ network 91.0.0.0
+ network 192.168.25.0
+ no auto-summary
+!
+end

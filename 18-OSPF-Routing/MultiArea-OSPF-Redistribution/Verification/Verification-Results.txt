@@ -1,0 +1,38 @@
+MULTI-AREA OSPF WITH REDISTRIBUTION - VERIFICATION RESULTS
+Lab date: December 2026
+
+1. OSPF NEIGHBORS (FULL)                                      PASS
+   R10 : 5.5.5.5, 2.2.2.2, 8.8.8.8   (captured before the address fix)
+   R32 : 8.8.8.8
+   R21 : 2.2.2.2
+   R40 : 1.1.1.1, 6.6.6.6, 7.7.7.7   (after the address fix)
+
+2. EIGRP NEIGHBORS                                            PASS
+   R21 : 120.1.1.2
+   EIGRP_Router : 120.1.1.1, 91.1.1.2
+
+3. REDISTRIBUTION                                             PASS
+   RIP_Router : OSPF and EIGRP networks learned as R routes
+   EIGRP_Router : OSPF and RIP networks learned as D EX routes
+   R40 : RIP and EIGRP networks learned as O E2 routes
+
+4. END-TO-END TESTS FROM PC16 (after the address fix)
+   ping 192.168.25.10    4 sent, 3 received (first one timed out)  PASS
+   ping 192.168.50.100   4 sent, 4 received                        PASS
+   ping 192.168.40.100   4 sent, 4 received                        PASS
+   tracert 192.168.25.10 completed in 10 hops                      PASS
+
+5. TRACEROUTE PATH
+   1  192.168.15.100  Router2
+   2  90.1.1.1        RIP_Router
+   3  110.1.1.1       R32
+   4  40.1.1.1        ABR-Area10
+   5  11.1.1.1        R10
+   6  10.1.1.2        R20
+   7  21.1.1.2        R21
+   8  120.1.1.2       EIGRP_Router
+   9  91.1.1.2        Router3
+   10 192.168.25.10   Destination
+
+6. EXTENDED ACL 111 ON A20-R22                                PENDING
+   Configured, not yet tested.

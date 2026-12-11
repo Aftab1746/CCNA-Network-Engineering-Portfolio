@@ -1,0 +1,35 @@
+! ASBR-RIP-R32 - ASBR: OSPF and RIPv2 redistribution
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+enable
+configure terminal
+hostname R32
+!
+interface Loopback10
+ ip address 10.10.10.10 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 40.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.20.100 255.255.255.0
+ no shutdown
+!
+interface FastEthernet1/0
+ ip address 110.1.1.1 255.0.0.0
+ no shutdown
+!
+router ospf 3
+ log-adjacency-changes
+ redistribute rip subnets
+ network 40.0.0.0 0.255.255.255 area 10
+ network 192.168.20.0 0.0.0.255 area 10
+!
+router rip
+ version 2
+ redistribute ospf 3 metric 1
+ network 110.0.0.0
+ no auto-summary
+!
+end

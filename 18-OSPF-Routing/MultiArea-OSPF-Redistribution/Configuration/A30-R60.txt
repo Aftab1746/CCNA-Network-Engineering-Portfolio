@@ -1,0 +1,24 @@
+! A30-R60 - Area 30 internal router
+! From "show running-config" (Cisco IOS 12.4). Default lines removed.
+! "no shutdown" added to active interfaces so the file can rebuild the lab.
+enable
+configure terminal
+hostname R60
+!
+interface Loopback7
+ ip address 7.7.7.7 255.255.255.255
+!
+interface FastEthernet0/0
+ ip address 60.1.1.2 255.0.0.0
+ no shutdown
+!
+interface FastEthernet0/1
+ ip address 192.168.60.100 255.255.255.0
+ no shutdown
+!
+router ospf 4
+ log-adjacency-changes
+ network 192.168.60.0 0.0.0.255 area 30
+ network 60.0.0.0 0.255.255.255 area 30
+!
+end
