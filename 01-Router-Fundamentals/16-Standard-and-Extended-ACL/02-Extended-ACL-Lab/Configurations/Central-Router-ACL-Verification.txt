@@ -1,0 +1,16 @@
+Central_Router#show ip access-lists
+
+Extended IP access list ACL_Block_Policy
+    10 deny tcp host 192.168.20.1 host 40.1.1.1 eq 20
+    20 deny tcp host 192.168.20.1 host 40.1.1.1 eq ftp (24 match(es))
+    30 deny tcp host 192.168.20.1 host 40.1.1.2 eq ftp (12 match(es))
+    40 deny tcp host 192.168.20.1 host 40.1.1.2 eq 20
+    50 deny tcp host 192.168.20.1 host 40.1.1.1 eq www (36 match(es))
+    60 deny tcp host 192.168.20.2 40.0.0.0 0.255.255.255 eq 443 (49 match(es))
+    70 deny icmp host 192.168.20.2 host 40.1.1.1 (8 match(es))
+    80 permit ip any any (84 match(es))
+
+Extended IP access list Sales_Block_Policy
+    10 permit tcp host 192.168.30.1 host 40.1.1.1 eq www (6 match(es))
+    20 permit tcp host 192.168.30.2 host 40.1.1.2 eq ftp (8 match(es))
+    30 deny ip any any (103 match(es))

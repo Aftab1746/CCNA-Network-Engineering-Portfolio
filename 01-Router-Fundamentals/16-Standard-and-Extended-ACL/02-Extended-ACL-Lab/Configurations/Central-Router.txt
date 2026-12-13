@@ -1,0 +1,53 @@
+! Central-Router – supplied running configuration (reformatted)
+hostname Central_Router
+!
+interface FastEthernet0/0
+ ip address 10.1.1.1 255.0.0.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ ip address 20.1.1.1 255.0.0.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ ip address 192.168.30.100 255.255.255.0
+ ip access-group Sales_Block_Policy in
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/1
+ ip address 192.168.20.100 255.255.255.0
+ ip access-group ACL_Block_Policy in
+ duplex auto
+ speed auto
+!
+router eigrp 1
+ network 10.0.0.0
+ network 20.0.0.0
+ network 192.168.20.0
+ network 192.168.30.0
+ no auto-summary
+!
+ip access-list extended ACL_Block_Policy
+ remark Deny FTP ports and HTTP from ADMIN-PC1
+ deny tcp host 192.168.20.1 host 40.1.1.1 eq 20
+ deny tcp host 192.168.20.1 host 40.1.1.1 eq ftp
+ deny tcp host 192.168.20.1 host 40.1.1.2 eq ftp
+ deny tcp host 192.168.20.1 host 40.1.1.2 eq 20
+ deny tcp host 192.168.20.1 host 40.1.1.1 eq www
+ remark Deny HTTPS to both servers and ICMP to HTTP server from ADMIN-PC2
+ deny tcp host 192.168.20.2 40.0.0.0 0.255.255.255 eq 443
+ deny icmp host 192.168.20.2 host 40.1.1.1
+ remark Permit remaining IP traffic
+ permit ip any any
+!
+ip access-list extended Sales_Block_Policy
+ remark Permit Sales-PC1 to HTTP server and Sales-PC2 to FTP server only
+ permit tcp host 192.168.30.1 host 40.1.1.1 eq www
+ permit tcp host 192.168.30.2 host 40.1.1.2 eq ftp
+ remark Deny other access from Sales network
+ deny ip any any
+!
+end

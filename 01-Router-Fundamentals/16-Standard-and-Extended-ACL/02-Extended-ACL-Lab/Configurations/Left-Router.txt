@@ -1,0 +1,47 @@
+! Left-Router – supplied running configuration (reformatted)
+hostname Left_Router
+!
+! enable password [REDACTED - do not publish lab credentials]
+! username cisco password [REDACTED - do not publish lab credentials]
+ip ssh version 1
+ip domain-name cisco
+!
+interface FastEthernet0/0
+ ip address 10.1.1.2 255.0.0.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ ip address 192.168.10.100 255.255.255.0
+ ip access-group ACL_IT_POLICY in
+ duplex auto
+ speed auto
+!
+router eigrp 1
+ network 192.168.10.0
+ network 10.0.0.0
+ no auto-summary
+!
+ip access-list extended ACL_IT_POLICY
+ remark Deny Telnet from IT-PC1 (192.168.10.1)
+ deny tcp host 192.168.10.1 any eq telnet
+ remark Deny SSH from IT-PC2 (192.168.10.2)
+ deny tcp host 192.168.10.2 any eq 22
+ remark Permit remaining IP traffic
+ permit ip any any
+!
+line vty 0 4
+ ! password [REDACTED - do not publish lab credentials]
+ login
+ transport input telnet
+!
+line vty 5
+ ! password [REDACTED - do not publish lab credentials]
+ login
+ transport input telnet
+!
+line vty 6 15
+ login local
+ transport input ssh
+!
+end

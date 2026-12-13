@@ -1,0 +1,18 @@
+# End-Device Test Results (supplied)
+
+## Sales-PC2
+Command: `ping 40.1.1.2`
+Result: Failed. Replies reported `Destination host unreachable` from `192.168.30.100`.
+
+Command: `ftp 40.1.1.2`
+Result: Successful connection. FTP server accepted the login.
+
+## Sales-PC1
+Command: `ping 40.1.1.1`
+Result: Failed. Replies reported `Destination host unreachable` from `192.168.30.100`.
+
+Command: `ftp 40.1.1.1`
+Result: Timed out.
+
+## Additional test still recommended
+From Sales-PC1, open the web browser in Packet Tracer and browse to `http://40.1.1.1`. The supplied ACL permits this TCP/80 flow, but a successful HTTP browser result was not included in the supplied transcript.
