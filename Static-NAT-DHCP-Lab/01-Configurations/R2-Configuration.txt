@@ -1,0 +1,27 @@
+! R2 — ISP-simulation router
+! Cisco 2811
+!
+enable
+configure terminal
+hostname R2
+!
+interface FastEthernet0/0
+ description WAN-TO-R1
+ ip address 203.1.1.2 255.255.255.0
+ no shutdown
+ exit
+!
+interface Loopback1
+ description SIMULATED-OUTSIDE-DESTINATION
+ ip address 8.8.8.8 255.255.255.255
+ exit
+!
+! Return route to the internal LAN via R1
+ip route 192.168.10.0 255.255.255.0 203.1.1.1
+!
+end
+write memory
+!
+! Verification
+show ip interface brief
+show ip route
