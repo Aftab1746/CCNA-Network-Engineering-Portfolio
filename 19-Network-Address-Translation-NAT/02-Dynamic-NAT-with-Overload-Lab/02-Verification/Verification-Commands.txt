@@ -1,0 +1,17 @@
+! Run these from privileged EXEC mode on R1
+show access-lists
+show ip nat statistics
+show ip nat translations
+show running-config
+
+! Test from a LAN PC
+ping 8.8.8.8
+
+! After generating traffic, run again on R1
+show ip nat translations
+show ip nat statistics
+
+! Packet Tracer IOS in this lab did not offer:
+! show ip nat pool
+! Pool details appeared under "Dynamic mappings" in:
+! show ip nat statistics

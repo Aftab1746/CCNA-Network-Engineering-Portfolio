@@ -1,0 +1,18 @@
+! R2 — ISP simulation
+! WAN: 203.1.1.0/28
+! Outside test destination: 8.8.8.8/32
+
+interface fastEthernet 0/0
+ ip address 203.1.1.2 255.255.255.240
+ no shutdown
+ exit
+
+interface loopback 1
+ ip address 8.8.8.8 255.255.255.255
+ exit
+
+! Return route to the inside LAN (if required for the test)
+ip route 192.168.10.0 255.255.255.0 203.1.1.1
+
+end
+copy running-config startup-config

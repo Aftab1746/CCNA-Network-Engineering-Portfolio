@@ -1,0 +1,33 @@
+! R1 — Dynamic NAT with Overload (PAT)
+! LAN: 192.168.10.0/24
+! WAN: 203.1.1.0/28
+
+! NAT interface roles (already configured in the lab)
+interface fastEthernet 0/0
+ ip nat inside
+ exit
+
+interface fastEthernet 0/1
+ ip nat outside
+ exit
+
+! Select the complete inside LAN subnet
+access-list 10 permit 192.168.10.0 0.0.0.255
+
+! Create the public NAT pool
+ip nat pool PUBLIC_IPs 203.1.1.6 203.1.1.10 netmask 255.255.255.240
+
+! Enable Dynamic NAT with Overload (PAT)
+ip nat inside source list 10 pool PUBLIC_IPs overload
+
+! Existing Static NAT entries retained from the earlier lab
+ip nat inside source static 192.168.10.11 203.1.1.3
+ip nat inside source static 192.168.10.12 203.1.1.4
+ip nat inside source static 192.168.10.13 203.1.1.5
+
+! Default route toward the ISP simulation router
+ip route 0.0.0.0 0.0.0.0 203.1.1.2
+
+! Save configuration
+end
+copy running-config startup-config
